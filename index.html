@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="سامانه مدیریت نمرات و وضعیت تحصیلی دانشجویان">
+    <title>سامانه مدیریت دانشجویان</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-logo">🎓</div>
+            <div>
+                <h1>سامانه مدیریت دانشجویان</h1>
+                <p>مدیریت نمرات و وضعیت تحصیلی</p>
+            </div>
+        </div>
+        <div class="topbar-label">پنل مدیریت</div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <div>
+                <h2>داشبورد مدیریت</h2>
+                <p>به سامانه مدیریت اطلاعات دانشجویان خوش آمدید.</p>
+            </div>
+            <div class="date-label" id="todayDate"></div>
+        </section>
+
+        <!-- آمار -->
+        <section class="dashboard-stats">
+            <article class="stat-card blue">
+                <div class="stat-icon">👨‍🎓</div>
+                <div>
+                    <p>کل دانشجویان</p>
+                    <h2 id="studentCount">۰</h2>
+                </div>
+            </article>
+
+            <article class="stat-card purple">
+                <div class="stat-icon">📊</div>
+                <div>
+                    <p>معدل کل کلاس</p>
+                    <h2 id="classAverage">۰٫۰۰</h2>
+                </div>
+            </article>
+
+            <article class="stat-card green">
+                <div class="stat-icon">✓</div>
+                <div>
+                    <p>دانشجویان قبول</p>
+                    <h2 id="passedCount">۰</h2>
+                </div>
+            </article>
+
+            <article class="stat-card red">
+                <div class="stat-icon">✕</div>
+                <div>
+                    <p>دانشجویان مردود</p>
+                    <h2 id="failedCount">۰</h2>
+                </div>
+            </article>
+        </section>
+
+        <!-- فرم ثبت و ویرایش -->
+        <section class="panel" id="formSection">
+            <div class="section-heading">
+                <div>
+                    <h2 id="formTitle">ثبت دانشجوی جدید</h2>
+                    <p>اطلاعات دانشجو و نمرات سه درس را وارد کنید.</p>
+                </div>
+                <span class="section-icon">✍️</span>
+            </div>
+
+            <form id="studentForm">
+                <input type="hidden" id="editingId">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="studentName">نام و نام خانوادگی</label>
+                        <input type="text" id="studentName"
+                               placeholder="مثلاً علی احمدی"
+                               maxlength="70" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentId">شماره دانشجویی</label>
+                        <input type="number" id="studentId"
+                               placeholder="مثلاً ۱۰۱"
+                               min="1" step="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="grade1">نمره درس اول</label>
+                        <input type="number" id="grade1"
+                               min="0" max="20" step="0.01"
+                               placeholder="از ۰ تا ۲۰" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="grade2">نمره درس دوم</label>
+                        <input type="number" id="grade2"
+                               min="0" max="20" step="0.01"
+                               placeholder="از ۰ تا ۲۰" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="grade3">نمره درس سوم</label>
+                        <input type="number" id="grade3"
+                               min="0" max="20" step="0.01"
+                               placeholder="از ۰ تا ۲۰" required>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn primary" id="submitButton">
+                        ثبت دانشجو
+                    </button>
+                    <button type="button" class="btn secondary hidden"
+                            id="cancelEditButton">
+                        لغو ویرایش
+                    </button>
+                    <button type="reset" class="btn light" id="resetButton">
+                        پاک کردن فرم
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- جستجو و فهرست -->
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <h2>فهرست دانشجویان</h2>
+                    <p>جستجو، مرتب‌سازی و مدیریت اطلاعات ثبت‌شده.</p>
+                </div>
+                <span class="section-icon">📋</span>
+            </div>
+
+            <div class="toolbar">
+                <div class="search-box">
+                    <input type="search" id="searchInput"
+                           placeholder="جستجو با نام یا شماره دانشجویی...">
+                    <button type="button" id="searchButton" class="btn primary">
+                        جستجو
+                    </button>
+                </div>
+
+                <div class="toolbar-actions">
+                    <select id="sortSelect" aria-label="مرتب‌سازی">
+                        <option value="default">ترتیب ثبت</option>
+                        <option value="ascending">معدل: کم به زیاد</option>
+                        <option value="descending">معدل: زیاد به کم</option>
+                        <option value="name">نام: الف تا ی</option>
+                    </select>
+
+                    <button type="button" id="showAllButton" class="btn secondary">
+                        نمایش همه
+                    </button>
+
+                    <button type="button" id="exportButton" class="btn success">
+                        دریافت CSV
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ردیف</th>
+                            <th>نام دانشجو</th>
+                            <th>شماره دانشجویی</th>
+                            <th>درس اول</th>
+                            <th>درس دوم</th>
+                            <th>درس سوم</th>
+                            <th>معدل</th>
+                            <th>وضعیت</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTable"></tbody>
+                </table>
+
+                <div id="emptyMessage" class="empty-message">
+                    هنوز دانشجویی ثبت نشده است.
+                </div>
+            </div>
+
+            <div class="table-footer">
+                <span id="resultCount">نمایش ۰ دانشجو</span>
+                <button type="button" id="clearAllButton" class="btn danger-outline">
+                    حذف همه اطلاعات
+                </button>
+            </div>
+        </section>
+
+        <div id="messageBox" class="message-box" role="status"></div>
+
+    </main>
+
+    <footer>
+        <p>سامانه مدیریت نمرات و وضعیت دانشجویان</p>
+        <small>پروژه آموزشی مبانی برنامه‌نویسی | HTML, CSS, JavaScript</small>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
